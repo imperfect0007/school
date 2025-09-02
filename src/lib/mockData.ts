@@ -1,13 +1,26 @@
-export const mockSchools: any[] = [];
+interface School {
+  id: number;
+  name: string;
+  address: string;
+  city: string;
+  state: string;
+  contact: number;
+  image?: string | null;
+  email_id: string;
+  created_at?: string;
+  updated_at?: string;
+}
 
-let dynamicSchools: any[] = [];
+export const mockSchools: School[] = [];
 
-export const getMockSchoolsWithImages = () => {
+const dynamicSchools: School[] = [];
+
+export const getMockSchoolsWithImages = (): School[] => {
   return [...mockSchools, ...dynamicSchools];
 };
 
-export const addMockSchool = (school: any) => {
-  const newSchool = {
+export const addMockSchool = (school: Omit<School, 'id' | 'created_at' | 'updated_at'>): School => {
+  const newSchool: School = {
     ...school,
     id: Date.now(),
     image: school.image || null,
